@@ -378,9 +378,9 @@ print(len(label_mapping))
 import pandas as pd
 df = pd.read_excel('data/allData.xlsx')
 df['english_label'] = df['指摘内容(一言)'].map(label_mapping)
-
+dfUse = df[['mergeContext', 'english_label']]
 # Kiểm tra xem có nhãn nào chưa được ánh xạ không
 print("Nhãn chưa được ánh xạ:", df[df['english_label'].isnull()]['指摘内容(一言)'].unique())
 
 # Lưu file mới
-df.to_csv('finaldata_with_english_labels.csv', index=False)
+dfUse.to_excel('finaldata.xlsx', index=False)
